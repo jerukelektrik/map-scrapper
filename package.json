@@ -1,0 +1,16 @@
+{
+  "name": "vndc-google-maps-lead-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:syntax": "node --check extension/src/shared/constants.js && node --check extension/src/shared/csv.js && node --check extension/src/shared/lead-normalizer.js && node --check extension/src/shared/session-store.js && node --check extension/src/content/google-maps-extractor.js && node --check extension/src/content/scroll-controller.js && node --check extension/src/content/google-maps-content.js && node --check extension/src/background/service-worker.js && node --check extension/src/popup/popup.js"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^3.0.0",
+    "jsdom": "^26.0.0",
+    "vitest": "^3.0.0"
+  }
+}

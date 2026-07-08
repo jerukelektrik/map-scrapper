@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "VNDC Google Maps Lead Extractor",
+  "version": "0.1.0",
+  "description": "Internal assistant for extracting visible Google Maps listing data into CSV.",
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "VNDC Lead Extractor"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "storage", "downloads"],
+  "host_permissions": ["https://www.google.com/maps/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps/*"],
+      "js": ["src/content/google-maps-content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/*.js", "src/shared/*.js"],
+      "matches": ["https://www.google.com/*"]
+    }
+  ]
+}

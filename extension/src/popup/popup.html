@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>VNDC Lead Extractor</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <h1>VNDC Lead Extractor</h1>
+      <p id="pageStatus" class="status">Checking page...</p>
+
+      <label>
+        Keyword
+        <input id="keywordInput" type="text" placeholder="klinik kecantikan">
+      </label>
+
+      <label>
+        Location
+        <input id="locationInput" type="text" placeholder="Surabaya">
+      </label>
+
+      <label>
+        Max listings
+        <select id="maxListingsInput">
+          <option value="20">20</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+        </select>
+      </label>
+
+      <div class="button-row">
+        <button id="startButton">Start</button>
+        <button id="pauseButton">Pause</button>
+        <button id="stopButton">Stop</button>
+      </div>
+
+      <dl class="counters">
+        <div><dt>Records</dt><dd id="recordCount">0</dd></div>
+        <div><dt>Duplicates</dt><dd id="duplicateCount">0</dd></div>
+        <div><dt>No website</dt><dd id="noWebsiteCount">0</dd></div>
+        <div><dt>Has website</dt><dd id="hasWebsiteCount">0</dd></div>
+      </dl>
+
+      <div class="button-row">
+        <button id="exportButton">Export CSV</button>
+        <button id="clearButton" class="secondary">Clear</button>
+      </div>
+
+      <p id="message" class="message"></p>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
